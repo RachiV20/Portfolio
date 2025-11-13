@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rachi Vyas — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* -------------------- Base -------------------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior: smooth;}
+body{
+  font-family: "Roboto", sans-serif;
+  color:#222;
+  background:#f5f7f6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* -------------------- NAVBAR -------------------- */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(14,124,123,0.96);color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 7.5%;box-shadow:0 6px 24px rgba(5,30,30,0.12);
+}
+nav .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.25rem;color:#A3E4D7}
+nav ul{list-style:none;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav ul li{cursor:pointer;font-weight:500;transition:color .18s}
+nav ul li.active, nav ul li:hover{color:#111010}
+
+/* -------------------- HERO -------------------- */
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  gap:48px;
+  padding:0 7.5%;
+  background: linear-gradient(135deg,#0E7C7B,#A3E4D7);
+  color:#fff;
+  padding-top:72px; /* allow for fixed nav */
+}
+.hero-left{flex:0 0 360px;display:flex;justify-content:center}
+.hero-left img{width:320px;height:320px;border-radius:50%;object-fit:cover;box-shadow:0 18px 40px rgba(2,20,20,0.35);transform:translateY(0);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-right{flex:1 1 520px}
+.hero-right h1{font-family:'Poppins';font-size:2.6rem;color:#E6FFF9;margin-bottom:8px}
+.hero-right p.lead{font-size:1.05rem;color:#eafdfa;margin-bottom:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:10px 18px;border-radius:26px;font-weight:600;border:none;cursor:pointer;
+}
+.btn.primary{background:#ffffff;color:#064E4F}
+.btn.secondary{background:transparent;border:1.5px solid rgba(255,255,255,0.2);color:#fff}
+.btn.primary:hover{background:#E6FFF9}
+.btn.secondary:hover{background:rgba(255,255,255,0.06)}
+
+/* -------------------- SECTION BASE -------------------- */
+.section {
+  padding:84px 7.5%;
+  background:transparent;
+}
+.section .card{
+  background:#fff;border-radius:12px;padding:22px;box-shadow:0 8px 30px rgba(20,30,30,0.04)
+}
+.section h2{font-family:'Poppins';color:#064E4F;margin-bottom:18px;text-align:left}
+.section p, .section li{color:#223; font-size:1rem}
+
+/* -------------------- SPLIT LAYOUT -------------------- */
+.split{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.split .text{flex:1 1 56%}
+.split .media{flex:1 1 40%;display:flex;justify-content:center;align-items:center}
+.split img{width:100%;max-width:420px;border-radius:10px;box-shadow:0 12px 30px rgba(10,20,20,0.08);}
+
+/* -------------------- TABLE OF CONTENTS -------------------- */
+.toc-list{display:flex;flex-direction:column;gap:8px}
+.toc-list a{color:#064E4F;font-weight:600}
+
+/* -------------------- PROJECT CARDS -------------------- */
+.project{margin-bottom:20px;padding:16px;border-radius:10px;border:1px solid #eef6f5;background:linear-gradient(180deg,#ffffff,#fbfffe)}
+.project h3{color:#0E7C7B;margin-bottom:8px}
+.project .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tag{background:#E6FFF9;color:#064E4F;padding:6px 10px;border-radius:999px;font-weight:600;font-size:.85rem}
+
+/* -------------------- SKILL GRID -------------------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.skill{background:#fff;border:1px solid #eef6f5;padding:12px;border-radius:10px}
+
+/* -------------------- CODE / ARTIFACT SNIPPET -------------------- */
+.code {
+  background:#0f1724;color:#e6eef8;padding:14px;border-radius:8px;overflow:auto;font-family:ui-monospace,monospace;font-size:13px;
+}
+
+/* -------------------- SWOT TABLE -------------------- */
+.swot{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.swot .box{background:#fff;padding:14px;border-radius:10px;border:1px solid #eef6f5}
+
+/* -------------------- TESTIMONIAL -------------------- */
+.testimonial{background:linear-gradient(180deg,#fbfffe,#f0fffb);padding:18px;border-radius:10px;border:1px solid #e6f8f6}
+
+/* -------------------- CONTACT -------------------- */
+form input, form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #dfeef0;margin-bottom:10px;font-size:1rem}
+form button{background:#0E7C7B;color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer}
+form button:hover{background:#064E4F}
+
+/* -------------------- FOOTER -------------------- */
+footer{padding:28px 7.5%;text-align:center;color:#234;}
+
+/* -------------------- ANIMATIONS (fade-up) -------------------- */
+.fade-up{opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+.fade-up.show{opacity:1;transform:translateY(0)}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width:980px){
+  .hero{flex-direction:column-reverse;gap:28px;padding-top:84px}
+  .hero-left{order:2}
+  .hero-left img{width:220px;height:220px}
+  .split{flex-direction:column}
+  .split .text,.split .media{flex:1 1 100%}
+}
+@media (max-width:520px){
+  nav{padding:12px 5%}
+  .hero{padding:18px 5%}
+  section{padding:50px 5%}
+  .hero-right h1{font-size:1.7rem}
+  .hero-left img{width:180px;height:180px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Rachi Vyas</div>
+  <ul id="navList">
+    <li data-target="home" class="active">Home</li>
+    <li data-target="contents">Contents</li>
+    <li data-target="introduction">Introduction</li>
+    <li data-target="resume">Resume</li>
+    <li data-target="projects">Projects</li>
+    <li data-target="skills">Advanced Skills</li>
+    <li data-target="leadership">Leadership</li>
+    <li data-target="ethics">Ethics</li>
+    <li data-target="future">Future</li>
+    <li data-target="conclusion">Conclusion</li>
+    <li data-target="testimonial">Testimonial</li>
+    <li data-target="contact">Contact</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero" aria-label="Hero — Rachi Vyas">
+  <div class="hero-left">
+    <!-- Replace src with your profile photo file name -->
+    <img src="profile.jpg" alt="Rachi Vyas — profile photo">
+  </div>
+
+  <div class="hero-right">
+    <h1>Rachi Vyas</h1>
+    <p class="lead">B.Tech in Computer Science — Pandit Deendayal Energy University</p>
+    <p style="max-width:680px">
+      I design and build IoT-integrated systems that combine hardware, software, and analytics to create
+      energy-efficient and resilient solutions for manufacturing and everyday life. I focus on pragmatic prototypes,
+      ethical design, and measurable impact.
+    </p>
+
+    <div class="cta-row" style="margin-top:16px">
+      <a class="btn primary" href="#projects">View My Projects</a>
+      <a class="btn secondary" href="#contact">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="contents" class="section fade-up">
+  <div class="card">
+    <h2>Table of Contents</h2>
+    <div class="toc-list">
+      <a href="#introduction">Introduction & Learning Philosophy</a>
+      <a href="#resume">Resume / CV</a>
+      <a href="#projects">Interdisciplinary Projects & Research</a>
+      <a href="#skills">Advanced Skill Development & Mastery</a>
+      <a href="#leadership">Collaborative & Leadership Experiences</a>
+      <a href="#ethics">Global Awareness & Ethical Considerations</a>
+      <a href="#future">Future Aspirations & Professional Development</a>
+      <a href="#conclusion">Conclusion & Self-Assessment (SWOT)</a>
+      <a href="#testimonial">Testimonial</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="introduction" class="section fade-up">
+  <div class="card split">
+    <div class="text">
+      <h2>Introduction & Learning Philosophy</h2>
+      <p>
+        My academic journey is anchored in curiosity, systems thinking and a desire to produce measurable impact.
+        I approach learning as a continuous practice of making — building prototypes, testing assumptions, and iterating
+        with feedback. Beyond technical depth, I prioritize communication, collaboration and ethical reflection.
+      </p>
+      <p>
+        In every project I seek to identify users’ needs, model trade-offs, and produce solutions that are efficient,
+        maintainable and environmentally mindful. I believe strong engineering requires both rigorous analysis and human-centered design.
+      </p>
+      <p>
+        Core values guiding my learning: <strong>clarity</strong> (document decisions), <strong>humility</strong> (learn from peers), and <strong>responsibility</strong> (design ethically).
+      </p>
+    </div>
+
+    <div class="media">
+      <img src="grp.jpg" alt="Group / lab photo">
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="section fade-up">
+  <div class="card">
+    <h2>Resume / CV</h2>
+    <p>
+      Education, experience, technical skills, awards and extracurriculars are summarized below.
+      Use the button to download a printer-friendly PDF (replace `resume.pdf` with your file).
+    </p>
+
+    <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="Resume.pdf" class="btn primary" target="_blank" style="text-decoration:none">Download Resume (PDF)</a>
+      <a href="#contact" class="btn secondary" style="text-decoration:none">Request References</a>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3 style="margin-bottom:8px">Education</h3>
+      <p><strong>B.Tech — Computer Science</strong>, Pandit Deendayal Energy University (Expected 2026)</p>
+
+      <h3 style="margin-top:12px;margin-bottom:8px">Work Experience</h3>
+      <ul>
+        <li><strong>Intern — IoT Research Lab</strong>: Sensor prototyping, data pipelines, dashboarding (Summer 2024)</li>
+        <li><strong>Web Dev Intern</strong>: Frontend & backend implementation for e-learning MVP (2023)</li>
+      </ul>
+
+      <h3 style="margin-top:12px;margin-bottom:8px">Honors & Certifications</h3>
+      <ul>
+        <li>Certification: Full-Stack Web Development — Example Academy</li>
+        <li>Award: Departmental Project Showcase — Best Prototype (2024)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section fade-up">
+  <div class="card">
+    <h2>Interdisciplinary Projects & Research</h2>
+
+    <!-- Project 1 -->
+    <article class="project" aria-labelledby="proj1">
+      <h3 id="proj1">IoT-Based Smart Manufacturing System</h3>
+      <div class="meta">
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">Data Analytics</span>
+        <span class="tag">Industrial Automation</span>
+      </div>
+      <p><strong>Overview:</strong> Designed an end-to-end IoT system to monitor production-line health using vibration, current, and temperature sensors. Data were aggregated at the edge, pre-processed, and sent to a cloud dashboard for real-time visualization.</p>
+      <p><strong>Methodologies:</strong> Sensor calibration, MQTT messaging, edge filtering, anomaly detection via moving-window statistics, and scheduled preventive alerting.</p>
+      <p><strong>Outcomes:</strong> Pilot deployment showed a ~22% reduction in unplanned downtime, improved fault detection latency, and a reusable deployment guide for small factories.</p>
+      <p><strong>Challenges & Solutions:</strong> Network packet loss was addressed with local buffering and batch uploads; noisy vibration signals cleaned with band-pass filtering.</p>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project" aria-labelledby="proj2">
+      <h3 id="proj2">Carbon Footprint Analysis of IoT Sensors</h3>
+      <div class="meta">
+        <span class="tag">Sustainability</span>
+        <span class="tag">Environmental Policy</span>
+      </div>
+      <p><strong>Overview:</strong> Research evaluating lifecycle emissions and e-waste risks of rapidly proliferating low-cost sensors in home automation across India over 20 years.</p>
+      <p><strong>Methodologies:</strong> Lifecycle assessment (LCA) modeling, projections of adoption rates, sensitivity analysis, and policy scenario testing using Python.</p>
+      <p><strong>Outcomes:</strong> Policy recommendations for extended producer responsibility (EPR), low-power standards, and recycling incentives to reduce long-term environmental impact.</p>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project" aria-labelledby="proj3">
+      <h3 id="proj3">E-Learning Platform (MVP)</h3>
+      <div class="meta">
+        <span class="tag">Full-stack</span>
+        <span class="tag">UX</span>
+      </div>
+      <p><strong>Overview:</strong> Built a responsive e-learning platform (PHP + MySQL backend, HTML/CSS/JS frontend) supporting course modules, cart/wishlist, and simple analytics.</p>
+      <p><strong>Methodologies:</strong> Agile sprints, user testing, A/B trials on onboarding flows, and accessibility audits.</p>
+      <p><strong>Outcomes:</strong> Increased task completion rates after UI iteration; documented testing plan for future feature rollouts.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section fade-up">
+  <div class="card split">
+    <div class="text">
+      <h2>Advanced Skill Development & Mastery</h2>
+      <p>I emphasize both technical depth and transferable skills. Below are advanced skills with short artefacts or evidence points.</p>
+
+      <h3 style="margin-top:10px">1. Embedded & IoT Systems</h3>
+      <p>Firmware design for ESP8266/ESP32, sensor interfacing, power profiling and OTA updates.</p>
+      <pre class="code">// ESP8266 deep-sleep pattern (excerpt)
+void setup() {
+  Serial.begin(115200);
+  readSensors();
+  sendBatch();
+  ESP.deepSleep(10 * 60 * 1000000); // 10 minutes
+}
+void loop(){}</pre>
+
+      <h3 style="margin-top:12px">2. Data Analysis & Visualization</h3>
+      <p>Time-series processing in Python, visualization in matplotlib and Tableau, basic anomaly detection models.</p>
+
+      <h3 style="margin-top:12px">3. Full-stack Web</h3>
+      <p>Frontend (HTML/CSS/JS, responsive design), backend integration (PHP, Node.js), authentication, and database design.</p>
+    </div>
+
+    <div class="media">
+      <div class="skill-grid" style="width:100%">
+        <div class="skill"><strong>Languages:</strong><br>Python, C, Java, JavaScript</div>
+        <div class="skill"><strong>Web & UI:</strong><br>HTML5, CSS3, Tailwind, Figma</div>
+        <div class="skill"><strong>Data:</strong><br>SQL, Pandas, MATLAB</div>
+        <div class="skill"><strong>Tools:</strong><br>Git, Eclipse, VS Code, Blynk</div>
+        <div class="skill"><strong>Soft:</strong><br>Leadership, Communication, Mentoring</div>
+        <div class="skill"><strong>Concepts:</strong><br>Design Thinking, System Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="section fade-up">
+  <div class="card">
+    <h2>Collaborative & Leadership Experiences</h2>
+    <p>
+      I have led cross-functional teams in academic projects and events. My leadership style focuses on clarity, delegation aligned with strengths, and continuous feedback loops.
+    </p>
+
+    <h3 style="margin-top:10px">Selected Roles</h3>
+    <ul>
+      <li><strong>Project Lead — Smart Manufacturing System:</strong> Coordinated 5 members, managed sprints, ran stakeholder demos.</li>
+      <li><strong>Director — Campus Tech Club:</strong> Organized hackathons and workshops boosting participation by 40%.</li>
+      <li><strong>Mentor:</strong> One-to-one code mentoring and onboarding sessions for juniors.</li>
+    </ul>
+
+    <h3 style="margin-top:12px">Teamwork & Conflict Resolution</h3>
+    <p>
+      I foster open discussion and structured retrospectives. In a scheduling conflict, I proposed split responsibilities and a shared checklist which reduced overlap and accelerated delivery.
+    </p>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section id="ethics" class="section fade-up">
+  <div class="card split">
+    <div class="text">
+      <h2>Global Awareness & Ethical Considerations</h2>
+      <p>
+        Ethical design and global awareness inform every project I undertake. I examine impacts such as data privacy, environmental cost and equitable access before proposing solutions.
+      </p>
+
+      <h3 style="margin-top:10px">Case Study — Local vs Cloud Processing</h3>
+      <p>
+        For the Smart Plant project, we evaluated privacy and energy trade-offs between local edge processing and cloud analytics.
+        We chose a hybrid approach: local pre-processing and encrypted batch uploads; optional opt-in telemetry for aggregated research.
+      </p>
+
+      <h3 style="margin-top:8px">Reflection</h3>
+      <p>
+        Engineers must balance convenience with consent. I prioritize transparent opt-ins, minimum data collection, and sustainable device lifecycles in my designs.
+      </p>
+    </div>
+
+    <div class="media">
+      <img src="ethics.jpeg" alt="Global / Ethical">
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future" class="section fade-up">
+  <div class="card">
+    <h2>Future Aspirations & Professional Development</h2>
+    <p>
+      Short-term (1–2 years): Secure an internship or junior role focusing on industrial IoT and data systems; improve cloud & MLOps skills.
+    </p>
+    <p>
+      Mid-term (3–5 years): Lead engineering projects that integrate AI for predictive maintenance and energy optimization.
+    </p>
+    <p>
+      Long-term: Pursue research or advanced studies in sustainable systems and push for industry standards that minimize environmental impact.
+    </p>
+
+    <h3 style="margin-top:12px">Learning Plan</h3>
+    <ul>
+      <li>Complete cloud & containerization courses (Docker, Kubernetes).</li>
+      <li>Study advanced time-series and anomaly detection techniques.</li>
+      <li>Contribute to open-source projects for deployment experience.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONCLUSION (SWOT) -->
+<section id="conclusion" class="section fade-up">
+  <div class="card">
+    <h2>Conclusion & Self-Assessment</h2>
+    <p>
+      My journey combines hands-on engineering with reflective practice. The projects and roles I’ve described show steady growth in competence, collaboration, and ethical awareness.
+    </p>
+
+    <h3 style="margin-top:12px">SWOT Analysis</h3>
+    <div class="swot">
+      <div class="box">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Interdisciplinary problem-solving</li>
+          <li>Hands-on prototyping ability</li>
+          <li>Strong communication & documentation</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Weaknesses</h4>
+        <ul>
+          <li>Limited production-scale deployments</li>
+          <li>Need deeper exposure to advanced ML</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Opportunities</h4>
+        <ul>
+          <li>Industry internships and collaborations</li>
+          <li>Open-source contributions and publications</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>Threats</h4>
+        <ul>
+          <li>Rapid tech change requiring continuous learning</li>
+          <li>Resource constraints for hardware projects</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial" class="section fade-up">
+  <div class="card testimonial">
+    <h2>Testimonial</h2>
+    <p>
+      “Rachi demonstrates strong technical instincts, an ethical approach to design, and an ability to lead diverse teams to practical outcomes.
+      Her prototypes are well-documented and reproducible — a testament to her thoughtful engineering practice.” — <em>Dr. Abhishek Joshi , Associate Professor</em>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section fade-up">
+  <div class="card split">
+    <div class="text">
+      <h2>Contact Me</h2>
+      <p>For references, collaboration or internship opportunities, please reach out using the form or via email at <strong>rachivyas@gmail.com</strong>.</p>
+
+      <form action="mailto:rachivyas@gmail.com" method="post" enctype="text/plain" style="margin-top:12px">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" placeholder="Your email" type="email" required>
+        <textarea name="message" rows="5" placeholder="Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="media">
+      <img src="contact.jpeg" alt="Contact illustration">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <small>&copy; 2025 Rachi Vyas — Portfolio prepared for academic submission. | <a href="https://www.linkedin.com" target="_blank" style="color:#064E4F">LinkedIn</a></small>
+</footer>
+
+<script>
+/* Smooth nav + active state */
+const navItems = document.querySelectorAll('nav ul li');
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const id = item.dataset.target;
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* highlight active on scroll */
+const sections = Array.from(document.querySelectorAll('section[id]'));
+function setActiveNav(){
+  const y = window.scrollY;
+  let current = sections.find(sec => {
+    const top = sec.offsetTop - 160;
+    const bottom = top + sec.offsetHeight;
+    return y >= top && y < bottom;
+  });
+  navItems.forEach(i => i.classList.remove('active'));
+  if(current){
+    const match = document.querySelector(`nav ul li[data-target='${current.id}']`);
+    if(match) match.classList.add('active');
+  } else {
+    document.querySelector("nav ul li[data-target='home']").classList.add('active');
+  }
+}
+window.addEventListener('scroll', setActiveNav);
+window.addEventListener('load', () => {
+  // reveal fade-up elements
+  const fades = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  fades.forEach(f => obs.observe(f));
+  setActiveNav();
+});
+
+/* small keyboard accessibility: nav with Enter */
+navItems.forEach(i => {
+  i.tabIndex = 0;
+  i.addEventListener('keydown', (e) => { if(e.key === 'Enter') i.click(); });
+});
+</script>
+</body>
+</html>
